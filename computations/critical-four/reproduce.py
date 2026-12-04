@@ -55,9 +55,8 @@ os.environ.update(TEMP=str(OUT), TMP=str(OUT), TMPDIR=str(OUT))
 compiler = shutil.which(args.compiler)
 if not compiler:
     raise SystemExit("GNU g++ not found")
-os.environ["PATH"] = (
-    str(Path(compiler).resolve().parent) + os.pathsep + os.environ["PATH"]
-)
+compiler = Path(compiler).resolve()
+os.environ["PATH"] = str(compiler.parent) + os.pathsep + os.environ["PATH"]
 
 
 def run(*cmd, **kw):

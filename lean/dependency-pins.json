@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "manifest_sha256": "d4e781da098e671d9fb739de88ccd6a584f2d651752b2c3dc5bfcbe5477ffcaa",
+  "packages": {
+    "mathlib": {
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "git_tree": "0db52fa68e6b0c5b917c22bc6383325391a00610",
+      "file_count": 9397,
+      "sha256": "31794459d8bb69abe888e1ce425e0d7ce71dd39d964b085dda94014af31198a1"
+    },
+    "plausible": {
+      "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "git_tree": "4cb8bf2ba49da888f56e270a08c7803000c1da89",
+      "file_count": 35,
+      "sha256": "1f2fee18984c944b39ceeb6e9551f9e34033b5b156f6a465ed077cb09964d870"
+    },
+    "LeanSearchClient": {
+      "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "git_tree": "bf548235194a21930a91aa9ab852dea26ca0f039",
+      "file_count": 15,
+      "sha256": "df2c3301200e76e80ffcc22a2ff62c829ea34c52e4e8a5160a228a2efbd63951"
+    },
+    "importGraph": {
+      "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "git_tree": "c50cb794df9a6a8618884d0ea5151f0a26c59257",
+      "file_count": 105,
+      "sha256": "6f64641f9675c44ab1e4e21b9c01c1e305d841cf991821ad43af757f6470b6bc"
+    },
+    "proofwidgets": {
+      "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "git_tree": "6f39a3ce916f1cd8c298b85695b620444719e14b",
+      "file_count": 111,
+      "sha256": "8354392a5ba0323580bb239f277d1a10c3f12aeb767a6d4adfc1bcb7681887e4"
+    },
+    "aesop": {
+      "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+      "git_tree": "883b9af90cca8b2d83811a507a62be85b2f3c312",
+      "file_count": 258,
+      "sha256": "d606bf9d3ef417db784abf4aeef5511190384e084edd33bd426028155d2455fa"
+    },
+    "Qq": {
+      "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "git_tree": "356cde3a20d62d1008736a4bb98c632a799c4aa6",
+      "file_count": 35,
+      "sha256": "d6278c2567cbb3558d525f3fe0da3be74534a88b94e1d88dc05bf8c40909a5d7"
+    },
+    "batteries": {
+      "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "git_tree": "8b834e0208f1bc8eb66f1816519aef3982e7fb8b",
+      "file_count": 300,
+      "sha256": "5fe9023d5696308bff204ff3e23ff85a04c5804a90fb624b263b7cb0dc22b444",
+      "symlinks": {
+        "docs/README.md": "../README.md"
+      }
+    },
+    "Cli": {
+      "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "git_tree": "915a71e36b9b7067b2bdf21c7362ec883bcbb214",
+      "file_count": 12,
+      "sha256": "1532081140bf4a123cb6242841d1242eb01dae8f9197e5323877090e22292a23"
+    }
+  }
+}

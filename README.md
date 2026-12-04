@@ -6,17 +6,17 @@ For each fixed crossing threshold, there are only finitely many minimal forbidde
 
 ## Results
 
-A tanglegram $T$ is $r$-crossing-critical if $\mathrm{crt}(T)\ge r$ and every nonempty proper induced subtanglegram has crossing number below $r$. Every $r$-crossing-critical tanglegram has at most $4\cdot3^{r-1}$ leaves on each side.
+Let $r\ge 1$ be an integer. A tanglegram $T$ is $r$-crossing-critical if $\mathrm{crt}(T)\ge r$ and every nonempty proper induced subtanglegram has crossing number below $r$. Every $r$-crossing-critical tanglegram has at most $4\cdot3^{r-1}$ leaves on each side. The threshold for the class with at most $k$ crossings is $r=k+1$.
 
 More generally, one can retain a set $W$ of at most $4\cdot3^{r-1}$ matched leaves in polynomial time so that
 
 $$
-\min\{r,\mathrm{crt}(T[W])\}=\min\{r,\mathrm{crt}(T)\}.
+\min\lbrace r,\mathrm{crt}(T[W])\rbrace=\min\lbrace r,\mathrm{crt}(T)\rbrace.
 $$
 
 A layout of $T[W]$ with fewer than $r$ crossings yields a layout of $T$ whose set of crossing pairs is contained in the crossing set of the given layout of $T[W]$. The full layout may change the orders of the retained leaves. The proof uses local parity checks on at most four matched leaves and selects checks in successive affine spaces.
 
-The maximum critical sizes at the first four thresholds are $4$, $8$, $12$, and $16$. The exact first threshold is checked in Lean. Thresholds two through four use mathematical reductions and separately reproducible finite computations. The manuscript also gives a sharp example for the abstract class of hereditary affine systems and proves the lower bound $4r$ for binary tanglegrams.
+The maximum critical sizes at the first four thresholds are $4$, $8$, $12$, and $16$. The exact first threshold is checked in Lean. Thresholds two through four use mathematical reductions and separately reproducible finite computations. Section 7 proves sharpness of the exponential bound for hereditary affine systems in which each parity check uses at most four pair coordinates and at most four distinct leaf labels across those pairs. For binary tanglegrams the manuscript proves the lower bound $4r$.
 
 ## Check the proof
 

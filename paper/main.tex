@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,arrows.meta,fit}
+\usepackage[hidelinks,pdfusetitle=false]{hyperref}
+
+% Use the Latin Modern 8 pt outline for small symbols and scale it
+% to the script size. The same outlines are used in each build.
+\DeclareFontFamily{OMS}{papersymbols}{\skewchar\font48}
+\DeclareFontShape{OMS}{papersymbols}{m}{n}{<-9.5>lmsy8<9.5->lmsy10}{}
+\SetSymbolFont{symbols}{normal}{OMS}{papersymbols}{m}{n}
+\DeclareFontFamily{OT1}{paperoperators}{}
+\DeclareFontShape{OT1}{paperoperators}{m}{n}{<-9.5>rm-lmr8<9.5->rm-lmr10}{}
+\SetSymbolFont{operators}{normal}{OT1}{paperoperators}{m}{n}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\crt}{crt}
+\DeclareMathOperator{\lca}{lca}
+\newcommand{\papertitle}{Finite Induced Obstructions for the Tanglegram Crossing Number}
+\hypersetup{
+  pdftitle={Finite Induced Obstructions for the Tanglegram Crossing Number},
+  pdfauthor={},
+  pdfsubject={Binary tanglegrams, induced obstructions, and Lean formalization},
+  pdfkeywords={tanglegrams, crossing number, finite obstructions, affine systems, Lean}
+}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Finite Induced Obstructions\\[0.2em]
+    for the Tanglegram Crossing Number\par}
+\end{center}
+
+\begin{abstract}
+A binary tanglegram is \(r\)-crossing-critical if its tangle crossing number
+is at least \(r\) and every proper induced subtanglegram has crossing number
+less than \(r\). We prove that every such tanglegram has at most
+\(4\cdot 3^{r-1}\) leaves on each side. Thus each fixed upper bound on the
+tangle crossing number admits a finite forbidden induced characterization,
+answering a question of Czabarka, Smith, and Sz\'ekely. More generally, we
+select at most \(4\cdot 3^{r-1}\) leaves in polynomial time so that
+restriction preserves the crossing number truncated at \(r\). Every
+layout of the restriction with fewer than \(r\) crossings can be lifted
+using only a subset of its crossing pairs. The proof characterizes
+realizable crossing masks by parity checks on at most four leaves and
+selects checks by taking bases of affine functions. Lean~4 verifies
+locality, restriction, both directions of the forbidden characterization,
+and the general size bounds. The exact maximum sizes at the first four
+thresholds are \(4,8,12,16\). The first value is verified in Lean and the
+other three use separate finite computations.
+\end{abstract}
+
+\input{sections/setting}
+\input{sections/locality}
+\input{sections/sparsification}
+\input{sections/consequences}
+\input{sections/small-proofs}
+\input{sections/computation}
+\input{sections/abstract-model}
+\input{sections/formalization}
+
+\section*{Use of AI and review status}
+The mathematical proof, its formalization in Lean~4, and the accompanying
+manuscript were developed using a multi-agent AI system in a human-directed
+research investigation. Lean~4 verifies general finiteness, both directions
+of the forbidden characterization, the bounds \(4r\le M(r)\le 4\cdot3^{r-1}\),
+and \(M(1)=4\). The exact values \(M(2),M(3),M(4)\) use separate finite
+computations. The paper establishes the polynomial running time and gives
+the full sharpness proof for hereditary parity systems, parts of which are
+formalized in Lean. Independent external peer review is welcome.
+
+\Needspace{8\baselineskip}
+\paragraph{Citation.}
+Please cite this work by its title and repository URL.\par\nobreak
+\noindent\emph{\papertitle} (2026).\par\nobreak
+\noindent\url{https://github.com/KONST3F/critical-tanglegram-finiteness}
+
+\paragraph{License.}
+The manuscript and documentation are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The Lean formalization and supporting code are licensed under
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+Third-party materials retain their own terms.
+
+\clearpage
+\bibliographystyle{plain}
+{\raggedright\bibliography{references}}
+\end{document}

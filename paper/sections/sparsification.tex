@@ -1,0 +1,156 @@
+\section{Preserving the crossing threshold}\label{sec:sparsification}
+
+Fix a tanglegram $T$, and write $E=E(T)$ for the set of unordered pairs of
+distinct leaf labels. By Lemma~\ref{lem:local-checks}, there is a family $\mathcal
+F$ of affine parity checks $f(z)=0$ on $\mathbb F_2^E$ whose simultaneous
+solutions are exactly the crossing masks of $T$. For $f\in\mathcal F$, let $S(f)$
+be the set of coordinates with nonzero coefficient in $f$, and let $W(f)$ be the
+union of the labels in those pairs. We use both bounds $|S(f)|\leq 4$ and
+$|W(f)|\leq 4$. If $W\supseteq W(f)$, every crossing mask of $T[W]$ satisfies $f$.
+In this statement, the coordinates of a restricted mask are identified with the
+corresponding pairs in $E$. Values outside those coordinates are immaterial to
+$f$.
+
+\subsection{Selecting checks in rounds}
+
+We associate to a subfamily $H\subseteq\mathcal F$ its coordinate set
+$S_H=\bigcup_{f\in H}S(f)$ and its leaf set $W_H=\bigcup_{f\in H}W(f)$. Let
+$A_H\subseteq\mathbb F_2^{S_H}$ be the affine space of assignments satisfying all
+checks in $H$. This space is nonempty because any crossing mask of $T$ restricts
+to a point of $A_H$. We construct nested families $H_0,H_1,\ldots,H_r$, beginning
+with $H_0=\varnothing$. Use $S_j$, $W_j$, and $A_j$ for the sets and space
+associated to $H_j$, and put $d_j=\dim A_j$. Thus $A_0$ consists of the unique
+empty assignment and $d_0=0$.
+
+Suppose that $H_{j-1}$ has been chosen. For each $f\in\mathcal F$, consider the
+affine function $g_f$ on $A_{j-1}$ given by $g_f(a)=f(\widehat a)$, where
+$\widehat a\in\mathbb F_2^E$ extends $a$ by zero. Select checks by the following
+rule.
+
+\begin{itemize}
+\item If some $g_f$ is identically $1$, select one such $f$.
+\item Otherwise, choose a basis for the linear span of the functions $g_f$ over
+  $\mathbb F_2$ from among these functions. Select one original check for each
+  chosen basis function. If the span is zero, the selection is empty.
+\end{itemize}
+
+Construct $H_j$ by adjoining the selected original checks to $H_{j-1}$. These
+checks enter $H_j$ with their original supports. In particular, a newly included
+coordinate is a variable of $A_j$.
+
+The selection has the following property. If a zero extension $\widehat a$ of
+$a\in A_{j-1}$ satisfies the selected checks, then $\widehat a$ satisfies all of
+$\mathcal F$. In the first case no zero extension satisfies the selected check. In
+the second case evaluation at $a$ is linear on the span of the $g_f$. Vanishing on
+the selected basis implies vanishing on every $g_f$.
+
+\subsection{Lifting by deleting crossings}
+
+For every $j\geq 0$, each $v\in A_j$ of Hamming weight less than $j$ yields a
+crossing mask of $T$ with support contained in $\operatorname{supp}(v)$. To prove
+this by induction, note that the case $j=0$ is vacuous. For $j\geq 1$, the
+restriction $a=v|_{S_{j-1}}$ belongs to $A_{j-1}$ because $H_{j-1}\subseteq H_j$.
+If $v$ is zero on $S_j\setminus S_{j-1}$, the zero extension of $a$ agrees with
+$v$ on the supports of all the selected checks and hence satisfies them. By the
+selection property it satisfies every check of $\mathcal F$, so it is a crossing
+mask of $T$. Its support equals that of $v$. If some new coordinate has value $1$,
+dropping all the new coordinates reduces the weight by at least one, so $a$ has
+weight less than $j-1$. The induction hypothesis yields the required mask. This
+procedure only needs the stored coordinate sets and the current support. Once it
+finds the full crossing mask, the spanning-forest reconstruction
+using~\eqref{eq:lca-mask} gives a layout realizing it.
+
+Let $W=W_r$ if $W_r$ is nonempty. If $W_r$ is empty, choose $W$ to be any
+singleton of $L(T)$. All selected checks have their endpoints in $W$. Thus a
+layout of $T[W]$ with crossing set $X$ of size less than $r$ satisfies $H_r$. Its
+projection onto $S_r$ is in $A_r$, has weight at most $|X|$, and has support in
+$X$. The lifting argument produces a layout of $T$ with crossing set contained in
+$X$.
+
+By Lemma~\ref{lem:pruned-orders}, every layout of $T$ restricts to a layout of
+$T[W]$, so $\crt(T[W])\leq\crt(T)$. If $\crt(T[W])<r$, lifting an optimal layout
+gives the reverse inequality. If $\crt(T[W])\geq r$, both crossing numbers are at
+least $r$. This proves the claimed equality of the truncated crossing numbers for
+the same $W$ that lifts all layouts below threshold.
+
+\subsection{Bounding the number of retained leaves}
+
+First consider adjoining a single check $f$ to a family $H$. Let $m=|S(f)\setminus
+S_H|$. With $m=0$, adjoining the equation cannot increase the dimension. With
+$m>0$, before imposing $f$ the new space is $A_H\times\mathbb F_2^m$. At least one
+new variable occurs with coefficient $1$. For any assignment to the old variables
+and to the other new variables, there is a unique value of that variable
+satisfying $f$. Thus the dimension increases by $m-1$. All checks together have a
+solution, so dimension is defined even when $m=0$.
+
+If the round selects a single check with $g_f\equiv 1$, it adds at most four
+leaves and increases the dimension by at most three. In the basis case, write
+$d=d_{j-1}$. Affine functions on a nonempty affine space of dimension $d$ form a
+vector space of dimension $d+1$: after choosing an origin and $d$ free
+coordinates, a function is specified by its constant and $d$ linear coefficients.
+There are therefore at most $d+1$ selected checks. Each selected function is
+nonzero and, in this case, cannot be the constant $1$. It is consequently
+nonconstant. Its original check must use some coordinate already in $S_{j-1}$,
+since otherwise it is constant after setting all other coordinates to zero. This
+old pair accounts for two of the check's at most four leaf labels. The check
+therefore adds at most two leaves and uses at most three new coordinates. These
+bounds continue to hold if we adjoin the selected checks one by one, since the
+current sets always contain $S_{j-1}$ and $W_{j-1}$. The single-equation argument
+gives a dimension increase of at most two per check in the basis case.
+
+At the first round, every $g_f$ is constant, so the procedure either selects one
+check or none. It follows that $d_1+1\leq 4$ and $|W_1|\leq 4$. For $j\geq 2$, the
+two cases give
+\begin{align*}
+ d_j+1 &\leq \max\{d_{j-1}+1+3,\,3(d_{j-1}+1)\},\\
+ |W_j| &\leq |W_{j-1}|+\max\{4,\,2(d_{j-1}+1)\}.
+\end{align*}
+If $d_{j-1}+1$ and $|W_{j-1}|$ are at most $B=4\cdot 3^{j-2}$, both right-hand
+sides are at most $3B$, using $B\geq 4$. Induction now gives $|W_r|\leq 4\cdot
+3^{r-1}$. The singleton used when $W_r$ is empty also satisfies this bound for
+$r\geq 1$.
+
+\subsection{Polynomial construction and reconstruction}
+
+Let $n=|L(T)|$ and $N=\binom n2$. The checks can be enumerated over the sets of at
+most four leaf labels. On each such set there are at most six candidate pairs.
+Enumerate subsets of at most four of those pairs and retain the ones inducing an
+even subgraph of the least-common-ancestor multigraph. This includes the
+parallel-edge and four-cycle checks used in Lemma~\ref{lem:local-checks}. Every
+extra check is valid by even incidence at each internal vertex, and its right-hand
+side is determined by the reference crossing mask. There are $O(n^4)$ candidate
+checks, each with constant-size support, and all pair ancestors and reference bits
+can be computed in polynomial time.
+
+In each round, Gaussian elimination over $\mathbb F_2$ gives one point of
+$A_{j-1}$ and a basis for its directions. In these coordinates, each $g_f$ is a
+row of at most $N+1$ bits, including the constant. We detect the constant-one case
+by scanning the rows, and otherwise find a basis by row elimination, keeping the
+indices of the corresponding original checks. Thus both the arithmetic and the
+storage per round are polynomial in the input size. Recovering a full mask from a
+given small restricted layout requires computing its crossing set, taking at most
+$r$ projections, and solving the graph equations for the resulting mask, each
+using data of polynomial size.
+
+For a threshold given in binary, run the rounds only when $r\leq N$. If $r>N$,
+return $W=L(T)$ and use the incoming layout itself for reconstruction. In this
+case $n\leq N+1\leq 3^N\leq 3^{r-1}$, where the middle inequality follows by
+induction from $N=0$. Hence $W$ satisfies the required bound even in this case,
+and the algorithm never needs to compute a large power of $3$. Both construction
+and reconstruction use polynomially many bit operations. This completes the proof
+of Theorem~\ref{thm:kernel}.
+
+\begin{remark}[A branching proof of finiteness]
+Suppose $\crt(T)\geq r$. Starting with a proposed crossing set $P=\varnothing$,
+whenever $|P|<r$ choose a check violated by the indicator of $P$. Retain its
+leaves and branch over adding a single coordinate of that check outside $P$. There
+are at most four branches. A restricted layout of size less than $r$ on the union
+of retained leaves could follow branches staying inside its crossing set: its mask
+satisfies the chosen check, so at least one of the checked coordinates outside $P$
+must cross. Such a path could neither stop at a node without a branch nor reach
+size $r$. This proves the weaker bound $4\sum_{j=0}^{r-1}4^j=4(4^r-1)/3$ on the
+size of a restriction whose crossing number is at least $r$. The affine
+construction gives the stronger bound without assuming that the threshold has been
+met, and it keeps enough checks to lift every layout below threshold on the
+selected leaves.
+\end{remark}

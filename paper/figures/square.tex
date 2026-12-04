@@ -1,0 +1,19 @@
+\begin{figure}[tb]
+ \centering
+ \begin{tikzpicture}[x=1.1cm,y=1cm,
+   vertex/.style={draw,circle,minimum size=7.5mm,inner sep=0pt}]
+  \node[vertex] (u) at (0,0) {\(u\)};
+  \node[vertex] (v) at (3.4,0) {\(v\)};
+  \node[vertex] (x) at (3.4,1.8) {\(x\)};
+  \node[vertex] (y) at (0,1.8) {\(y\)};
+  \draw (u) -- node[below] {\(\{a_1,a_2\}\)} (v);
+  \draw[->] (u) -- node[left] {\(\{p,c\}\)} (y);
+  \draw[->] (v) -- node[right] {\(\{q,d\}\)} (x);
+  \draw (y) -- node[above] {\(\{c,d\}\)} (x);
+ \end{tikzpicture}
+ \caption{The lifting square in \(G\), with left-tree vertices \(u,x\)
+ and right-tree vertices \(v,y\). Each edge displays its leaf-pair label.
+ The arrows give the adjacencies in the forest, and the top edge has
+ smaller endpoint-depth sum than the bottom edge.}
+ \label{fig:lifting-square}
+\end{figure}

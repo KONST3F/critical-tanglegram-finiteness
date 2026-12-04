@@ -1,0 +1,156 @@
+\section{Introduction and statement of the results}
+\label{sec:setting}
+
+A tanglegram couples two rooted trees by a perfect matching of their leaves.
+The trees are drawn on opposite sides of a strip, and the segments of the
+matching cross inside the strip. Changing the orders of the children modifies
+the number of crossings. For a tanglegram \(T\), the \emph{tangle crossing
+number} \(\crt(T)\) is the smallest number of crossing pairs of matching
+edges over all layouts. We consider binary trees throughout.
+
+Czabarka, Sz\'ekely, and Wagner proved that a tanglegram is planar precisely
+when it avoids two induced tanglegrams on four leaves
+\cite[Theorem~4 of the preprint]{CzabarkaSzekelyWagner}.
+Czabarka, Smith, and Sz\'ekely subsequently asked whether, for every \(k\),
+the class \(\crt(T)\le k\) has a finite characterization by forbidden
+induced subtanglegrams \cite[Problem~1(i)]{CzabarkaSmithSzekely}. They
+constructed an infinite antichain of planar tanglegrams, so a
+well-quasi-order argument for the entire class, or even for the planar
+class, cannot establish the characterization. Their Problem~1(ii) concerns
+a layout avoiding a prescribed number of mutually crossing matching edges.
+The parameter here counts all crossing pairs.
+
+\subsection{Binary trees, layouts, and restriction}
+
+A rooted full binary tree has either two children or no children at each
+vertex. The one-leaf tree is allowed. A \emph{binary tanglegram} \(T\) is a
+pair of such trees with leaves bijectively labelled by the same nonempty
+finite set \(L(T)\). Equal labels specify the matching, and the
+\emph{size} of \(T\) is \(|L(T)|\). A layout chooses the order of the two
+children of each internal vertex independently in each tree. Reading the
+two resulting leaf orders in the same vertical direction, a pair of labels
+crosses exactly when its relative orders differ. Two straight matching
+segments with distinct endpoints intersect in the strip exactly under that
+condition. The geometric convention requires each child to be closer to
+the leaf line than its parent \cite[Definition~2 and Lemma~3]{CzabarkaHelmSzekely}.
+Under this convention the leaves of each subtree form an interval.
+The path between two leaves of the subtree and the interval on the leaf
+line bound a region. A path from an intervening leaf outside the subtree
+to the parent of the subtree root would have to leave that region through
+the first tree path, because the parent lies farther from the leaf line
+than every vertex on that path. This would violate planarity.
+Conversely, placing the two child drawings in disjoint vertical intervals
+and their parent farther from the leaf line realizes either order at
+each fork.
+
+For \(\varnothing\ne W\subseteq L(T)\), write \(T[W]\) for the induced
+subtanglegram. In each tree discard the leaves outside \(W\) and their
+unused branches, then suppress every vertex with one surviving child. If
+the original root has only one surviving child, that child takes its
+place until a surviving fork or a single leaf is reached. The convention
+with a degree-one root and an added stem, used for example in
+\cite[\S2]{CzabarkaHelmSzekely}, gives the same leaf orders after the stem
+is removed. Isomorphism preserves the two sides and their roots and
+preserves the matching. It permits a common renaming of the leaf labels
+and arbitrary swaps of children on both sides.
+
+\begin{lemma}[Restriction of layouts]
+\label{lem:pruned-orders}
+The layouts of \(T[W]\) are exactly the pairs of orders obtained by
+filtering the layouts of \(T\) to \(W\). The crossing pairs of a filtered
+layout are precisely the original crossing pairs whose two labels belong
+to \(W\).
+\end{lemma}
+\begin{proof}
+In a single tree, filtering keeps the concatenation of the two child
+orders at a fork with two surviving children. At a fork with one surviving
+child it keeps just that child's order. This proves by recursion that
+filtering produces an induced order. The same recursion shows that
+each choice at a surviving fork can be assigned at its original fork,
+with arbitrary choices elsewhere. Apply the statement independently on
+the two sides. The relative order of two retained labels is unchanged
+by filtering.
+\end{proof}
+
+In particular, \(\crt(T[W])\le\crt(T)\). Pruning in two stages gives the
+same tree as keeping just the final set of leaves. A vertex at which both
+child branches meet that final set survives either procedure, and no
+other original internal vertex survives the final restriction.
+
+\subsection{A small restriction for each threshold}
+
+Let \(E(T)=\binom{L(T)}2\). The crossing mask of a layout is the indicator
+in \(\mathbb F_2^{E(T)}\) of its crossing pairs. We identify pairs of
+\(T[W]\) with their original coordinates. The weight of a mask is the
+number of its nonzero coordinates.
+
+\begin{theorem}[Induced restriction at a crossing threshold]
+\label{thm:kernel}
+Let \(T\) be a binary tanglegram and \(r\ge1\) an integer. In
+deterministic polynomial time one can select \(\varnothing\ne W\subseteq L(T)\)
+such that
+\[
+  |W|\le 4\cdot 3^{r-1},\qquad
+  \min\{r,\crt(T[W])\}=\min\{r,\crt(T)\}.
+\]
+Given any layout of \(T[W]\) with fewer than \(r\) crossings, one can
+find in polynomial time a layout of \(T\) whose set of crossing pairs is
+contained in the set of crossing pairs of the given layout. The returned
+layout may give different orders to the retained leaves.
+\end{theorem}
+
+\begin{definition}
+A tanglegram \(T\) is \emph{\(r\)-crossing-critical} if \(\crt(T)\ge r\)
+and \(\crt(T[W])<r\) for every nonempty proper subset \(W\subset L(T)\).
+\end{definition}
+
+\begin{corollary}[Finite induced obstructions]
+\label{cor:obstructions}
+For each fixed \(r\ge1\), there are finitely many
+\(r\)-crossing-critical types up to isomorphism. Each has at most
+\(4\cdot 3^{r-1}\) leaves. A tanglegram satisfies \(\crt(T)<r\) if and
+only if it contains none of those types as an induced subtanglegram.
+\end{corollary}
+
+The proof first determines which \emph{exact} crossing masks are possible.
+Each pair of labels gives a binary equation in the choices at its two
+lowest common ancestors. A triangular reduction of the resulting
+comparison graph yields a complete system of checks, each on at most
+four labels. We then retain only a small family of checks. Each round
+uses the residual affine functions on the current solution space to
+choose checks whose zero set detects whether a mask extends by zero.
+An induction on the weight budget converts this selection into the
+lifting property in Theorem~\ref{thm:kernel}.
+
+\subsection{Relation to previous work}
+
+B\"ocker, H\"uffner, Truss, and Wahlstr\"om use the signed graph of
+lowest common ancestors to reduce crossing minimization to
+\emph{Balanced Subgraph} \cite[\S3]{BoeckerEtAl}. Their \(O(k\log k)\)
+size bound concerns vertices of a reduced balancing graph for two
+complete trees with all leaves at the same depth
+\cite[\S4]{BoeckerEtAl}. The output of Theorem~\ref{thm:kernel} is obtained
+by keeping original matched leaves in both trees. Branching on a
+violated bounded-width binary equation is a general method for finding
+low-weight solutions \cite[\S5, Theorem~5.1]{ArvindEtAl}. Here the affine
+selection improves the witness-size bound obtained by recording that
+branching tree.
+
+For \(r=2\), a public seminar abstract of Sz\'ekely reports joint work
+with Czabarka and Helm giving at most eight leaves, and records the
+finiteness question for larger \(r\) \cite{CriticalAnnouncement}.
+Theorem~\ref{thm:kernel} gives twelve at \(r=2\), and applies at all
+thresholds. Theorem~\ref{thm:small-values} recovers eight by a separate
+argument. Czabarka, Helm, and Sz\'ekely prove that a tanglegram with
+exactly one nonplanar induced quartet has crossing number one
+\cite[Theorem~2]{CzabarkaHelmSzekely}. The number of such quartets
+is a different parameter from the threshold \(r\).
+
+The quantitative Kuratowski theorem of Czabarka, Helm, and T\'oth
+bounds the ordinary crossing number of a graph in terms of its
+subdivisions of \(K_5\) and \(K_{3,3}\)
+\cite[Theorem~2]{CzabarkaHelmToth}. The two crossing parameters can
+behave very differently. For example, Czabarka, Helm, and Sz\'ekely
+exhibit tanglegrams with crossing number \(m^2\) for which adding a
+root-to-root edge gives a graph with rectilinear crossing number one
+\cite[Figure~3]{CzabarkaHelmSzekely}.

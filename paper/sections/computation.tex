@@ -1,0 +1,268 @@
+\section{Finite checks for the small thresholds}\label{sec:computation}
+
+This section gives the inputs, tests, and completeness arguments for the
+finite calculations used at thresholds at most four. The calculations
+are checked by the accompanying Python and C++ programs, outside the
+Lean formalization of the general bound.
+
+\subsection{Masks and minimal extensions}\label{subsec:extension-search}
+
+For a fixed old restriction $H$ of cost $q$, let $\Omega$ be the set
+of its distinct crossing sets of size $q$. An extension of cost $q$
+must use one $p\in\Omega$ on $H$ and zero on every other pair. A leaf's
+\emph{type} gives its position of insertion on each side relative to
+$H$. Each side offers $2|L(H)|-1$ positions, one on every edge and one
+on an artificial stem above the root. The exact acceptance mask $A_x$ in $\Omega$ for a
+single inserted leaf depends only on its type. The exact acceptance
+mask $B_{xy}$ for two leaves also depends on their relative position.
+It is a subset of $A_x\cap A_y$. For types $s,t$ let $J_{st}$ be the
+union of all exact two-leaf masks for those types. Two leaves of the
+same type are permitted. These tables enumerate insertions successively.
+If the two single-leaf positions on one side coincide, the second
+insertion can be made above the original vertex, the new leaf, or
+their parent. If the positions differ, it has a unique position on
+that side once the first insertion has been made.
+
+To compute the masks, on four labels each tree is coded by the outgroup
+in each of its four three-label restrictions. A layout order must keep
+each such outgroup from lying between the other two labels. This
+criterion is sufficient: a non-interval clade would have an outside
+label between two inside labels, giving a violated three-label
+condition. The code enumerates all orders on four labels that pass this
+test and tabulates their pairwise crossing masks. It then intersects the
+accepted subsets of $\Omega$ over relevant quartets. The one-leaf mask
+uses the quartets with three old labels and the new leaf. The two-leaf
+mask includes both one-leaf masks and checks the quartets with two old
+labels and both new leaves. If every quartet with at most one old label
+accepts the zero mask, these tests decide acceptance exactly by
+Corollary~\ref{cor:four-leaf-locality}.
+
+Here is the common search used when a minimal set $D$ raising the old
+cost is sought above a given size. Its full intersection is empty and
+each deletion from $D$ leaves an admissible candidate. Pair tests equal
+to the intersection of their one-leaf tests can be removed, since the
+latter are already included. Choose an inclusion-minimal subfamily of
+the remaining tests with empty intersection. Its masks are distinct
+and its scopes cover $D$, since a leaf outside their union could be
+deleted without repairing the empty intersection.
+The C++ search also discards both extreme masks. An empty singleton or
+pair mask would contradict minimality of a set $D$ of more than four
+added leaves. A universal mask cannot affect an intersection.
+
+\begin{enumerate}
+\item Start with all of $\Omega$ alive. At a nonempty intersection,
+      select one surviving candidate and branch over masks excluding it.
+      The Python search remembers visited families. In each branch the
+      C++ search skips the alternatives for that choice already tried
+      at its parent. Discard a family if deleting one of its members
+      leaves the current intersection unchanged. The equality persists
+      after intersecting with any additional masks. A target minimal
+      empty family follows a branch through its first eligible mask at
+      each step and is never discarded for redundancy.
+\item At an empty intersection, assign to each chosen mask one of its
+      one- or two-leaf realizations by types. Assign each endpoint
+      either to an existing position of the same type or to a fresh
+      position. The endpoints of a pair are distinct. Discard a branch
+      if the number placed plus the sum of maximal arities of the
+      unplaced tests is too small to reach the sought size.
+\item For each placed position $v$, intersect every chosen test that
+      avoids $v$, the single-leaf masks of the other positions, and the
+      union masks $J_{st}$ for their pairs. Require each such intersection
+      to be nonempty. A real candidate after deletion of $v$ passes all
+      these relaxed tests, since its exact pair mask is contained in the
+      union mask. The C++ search also tests the intersection without a
+      deletion whenever the placed set has at most four positions, since
+      the sought set $D$ has more than four.
+\item Record the sorted types at completed placements. When needed,
+      enumerate the actual tree pairs for each record and test exact
+      masks. Each original vertex has a position for insertion on the
+      edge above it, including the position above the root. Leaves
+      assigned to that position can form any rooted binary tree with
+      one extra leaf representing the original subtree. Equivalently,
+      insert in a fixed order, allowing either new position created by
+      an insertion as well as its old position. Deleting the inserted
+      leaves in reverse order shows this enumeration is complete.
+\end{enumerate}
+
+There is a finite set of distinct masks for a fixed $H$. Thus the
+search enumerates a bounded number of placed positions by the sum of
+their maximal arities. This bound applies before any limits are inferred
+from the output of the search.
+
+\subsection{Checks through threshold three}\label{subsec:small-exhaustion}
+
+On four labels one can enumerate the 15 labelled binary trees and all
+their pairs. This gives two nonplanar types up to common renaming and
+interchange of sides. For eight or fewer labels the Python computations
+enumerate all labelled trees by inserting the newest leaf at every
+position of each smaller tree. For each shape on the left it suffices to
+fix one labelling, and run through every labelling of every shape on the
+right. Testing for zero or one crossing on the full set and its
+single-leaf deletions produces all candidates for a 2-critical centre.
+Using simultaneous rename-and-interchange keys gives respectively
+$2,80,180,56$ representatives on $5,6,7,8$ labels. The computations
+for extensions from cost two use only the centres of exact cost two.
+
+The script \texttt{through\_three.py} checks the size bounds at thresholds
+$r=2,3$ by searching for more than $4r-m$ added leaves over a critical
+centre on $m$ labels. In particular, its cost-two calculation rules out
+total size greater than twelve. The separate search in
+\texttt{extensions.py} tests extensions from cost one or two for more
+than four added leaves, irrespective of total size. At cost one no
+placement survives. At cost two the relaxed search leaves five type
+lists on five external leaves. The exact test rejects all $225$ pairs
+of trees for those lists. This certifies the uniform four-leaf extension
+bound from cost two.
+
+The 12-label equality check first excludes all 2-critical centres of
+size at most seven. Every 2-critical centre of size eight has two
+disjoint nonplanar quartets. A nonplanar quartet on the four remaining
+labels already provides the required third quartet.
+Otherwise the search reconstructs the extensions meeting the relaxed
+tests. It examines $3{,}778{,}956$ extensions, counting repetitions.
+Each fails the exact mask test, has three disjoint nonplanar quartets,
+has two nonplanar quartets meeting in exactly one label, or fails the
+full 3-criticality test. In the third case the union of the two
+quartets contains a 2-critical centre on at most seven labels, already
+excluded. Thus all 3-critical tanglegrams of size 12 have the required
+partition. The implementation is \texttt{equality\_three.py}.
+
+The remaining small checks used in the block argument are in
+\texttt{extensions.py}. The check \texttt{private} collects the states
+chosen by the deletion witnesses of a single block. A quartet
+forbidding a state must contain every added leaf whose deletion is
+assigned that state. Otherwise the witness on deleting that leaf,
+with the auxiliary leaf when needed, realizes the forbidden state
+on the quartet. The quartet contains at least two block labels, so
+each state can occur for at most two deletions. The four-label
+enumeration gives at most four states, hence at most eight added
+leaves must be considered. In the strengthened test the fixed
+admissible state cannot occur among the forbidden states.
+
+For a set of omitted positions $I$, the function \texttt{need}
+records all states of deletion witnesses outside $I$, along with the
+fixed admissible state when prescribed. The singleton mask at $i$
+must include \texttt{need(i)}. For each pair $i,j$ there must be one
+relative placement whose mask accepts \texttt{need(i,j)}. Distinct
+witnesses can use different layouts of that same placement. If $i,j$
+are both assigned the same state, that pair must also exclude it:
+the forbidding quartet has room for no other added or auxiliary
+leaf. For a state assigned only to $i$, the exclusion must already
+appear at $i$, with another added position, or with an auxiliary
+leaf. In the auxiliary case its pair with $i$ must forbid the state
+and accept \texttt{need(i)}. Its pair with each other position $j$
+must admit \texttt{need(j)}. These are necessary tests using the
+actual pair placements separately, so a valid full placement
+passes the relaxation.
+
+For two blocks, \texttt{pairs8} inspects the exact states of the
+eight-label centres and checks the state implication on every single
+or double insertion. For three blocks, \texttt{links} glues two linked
+pairs along their common block \(X\), using all common-block label
+bijections and both side alignments. Write \(B,C\) for the other two
+blocks. The procedure \texttt{match} counts 106 alignments on which the
+two restrictions to \(X\) agree on both sides. For each alignment,
+\texttt{merge} enumerates the extensions of each side realizing the two
+prescribed restrictions.
+
+Before testing a resulting pair of trees on all twelve labels,
+\texttt{filter8} tests its restriction to \(B\cup C\). For each
+\(v\in B\cup C\), there must be a layout after deleting \(v\) with just one
+crossing, whose pair lies in the intact block. Indeed, as in
+Section~\ref{subsec:twelve-extensions}, deleting \(v\) from a
+3-critical centre permits at most two crossings. One is compulsory in
+\(X\) and one in the intact block of \(B,C\). Restricting that layout to
+\((B\cup C)\setminus\{v\}\) leaves exactly the latter crossing. The code
+tries the six pairs in the intact block as singleton masks, testing each
+mask on every surviving quartet. By Corollary~\ref{cor:four-leaf-locality},
+this decides the required deletion condition. Each deletion can use a
+different pair. The filter leaves 465 gluing records, counting repetitions.
+
+The next filter, \texttt{criteria}, discards a candidate
+when a nonplanar quartet has block distribution $3+1$ or $2+1+1$.
+Such a quartet meets one entire nonplanar block in exactly one label.
+Together they require distinct crossing pairs on their seven-label
+union. This gives a 2-critical restriction on at most seven labels,
+which the twelve-label equality check has already excluded. The
+remaining tests in \texttt{criteria} compute the deletion masks and
+the exact weight-three masks on the undeleted centre. Of the 465
+records entering \texttt{criteria}, 72 pass the mixed-quartet and
+deletion tests. The program checks that each of those 72 also has a
+weight-three mask on the undeleted centre. It then identifies the links
+and tests the state implication on all single or double insertions when
+two links are present.
+
+\subsection{Checks at threshold four}\label{subsec:fourth-exhaustion}
+
+For a 3-critical centre of cost three on $5\leq n\leq11$ labels,
+\texttt{generate.cpp} enumerates two unordered shapes up to interchange
+of sides. This interchange preserves crossing masks and the extension
+tests even under the side-preserving definition of isomorphism. The
+generator adds pairs of matched leaves one at a time in a fixed
+left-leaf order. The order recursively interleaves the two child lists
+while preserving the order within each. Its symmetry reductions have
+a joint justification. Take the lexicographically least list of
+right endpoints in the orbit under automorphisms of both shapes. At a
+symmetric left fork, the first leaf of its clade in this order belongs
+to the left child and its counterpart in the right child comes later.
+Swapping the two children would decrease the list if their right
+endpoints violated the required inequality. On the right, a fork swap
+is possible in the pointwise stabilizer of the used leaves exactly
+when its child shapes agree and neither contains a used leaf. Recursive
+descent therefore keeps the least numbered unused representative of
+each stabilizer orbit. If the next right endpoint were not such a
+representative, a right automorphism fixing the earlier endpoints
+would also decrease the list. At least one representative of every
+double orbit survives both reductions.
+
+With each prefix, the generator stores the affine mask equations as
+the reference vector and the rows for the individual fork flips. For
+any induced restriction, projecting these rows gives its mask space
+by Lemma~\ref{lem:pruned-orders}. Reducing modulo those rows tests
+whether the sum of the residues of the coordinate unit vectors in a
+proposed crossing set equals the residue of the reference vector.
+The generator keeps every weight-three solution at each accepted
+centre. A proper prefix of a 3-critical centre has cost at most two.
+Moreover, a subset with at most $n-5$ labels has cost at most one. A
+cost of at least three would violate criticality immediately. At cost
+two, the extension result of Section~\ref{subsec:small-exhaustion}
+raises the cost on adding at most four labels of the centre, producing
+a proper subset of cost at least three. The bound of one also applies
+when deleting any label of a prefix of size $n-4$. These tests justify
+the early cutoffs. The final centre tests check exact cost three, each
+single deletion, and the remaining subsets of size $n-5$.
+
+For each retained centre, \texttt{screen.cpp} applies the mask search of
+Section~\ref{subsec:extension-search} to minimal extensions on more
+than four leaves. Each retained list has five positions. In
+\texttt{amalgamate.cpp}, the exact test first requires an empty
+intersection of actual pair masks and a nonempty intersection after
+each deletion. The additional quartet test would check for a zero mask
+on quartets with at most one old label. No candidate survives the
+exact pair-mask test. The counts, including repetitions, are
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+$n$ & centre rows & centres with lists & lists & reconstructed pairs\\
+\hline
+5  & 0      & 0   & 0     & 0\\
+6  & 18     & 0   & 0     & 0\\
+7  & 1172   & 29  & 127   & 5715\\
+8  & 9794   & 252 & 1505  & 64305\\
+9  & 28559  & 158 & 2302  & 91890\\
+10 & 61313  & 82  & 2616  & 117720\\
+11 & 37266  & 0   & 0     & 0\\
+\hline
+Total & 138122 & 521 & 6550 & 279630
+\end{tabular}
+\end{center}
+
+The driver \texttt{reproduce.py} regenerates the centre records and
+checks these counts. On every generated record \texttt{audit.cpp}
+uses spanning-forest cycle equations to recompute the weight-three
+masks and check the lower-weight and deletion tests. Independently of
+the quartet tables used in the last C++ stage, \texttt{direct.py}
+constructs the trees for all retained lists and solves the full signed
+equations with parity propagation, both on the entire extension and
+after deletions. The independent program uses the same centre records
+and lists from the earlier stages. The coverage of those stages rests
+on the enumeration and pruning arguments above.

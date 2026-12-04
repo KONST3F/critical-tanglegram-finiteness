@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1.05cm,y=0.56cm,
+    tree/.style={line width=0.73pt},
+    match/.style={line width=0.62pt,black!52},
+    crossing/.style={line width=1.03pt,black},
+    lbl/.style={font=\small,fill=white,inner sep=1pt}]
+  \coordinate (la) at (0,3);
+  \coordinate (lb) at (0,2);
+  \coordinate (lc) at (0,1);
+  \coordinate (ld) at (0,0);
+  \coordinate (ra) at (4,3);
+  \coordinate (rc) at (4,2);
+  \coordinate (rb) at (4,1);
+  \coordinate (rd) at (4,0);
+  \draw[tree] (la)--(-.68,2.5)--(lb) (lc)--(-.68,.5)--(ld)
+    (-.68,2.5)--(-1.39,1.5)--(-.68,.5);
+  \draw[tree] (ra)--(4.68,2.5)--(rc) (rb)--(4.68,.5)--(rd)
+    (4.68,2.5)--(5.39,1.5)--(4.68,.5);
+  \draw[match] (la)--(ra) (ld)--(rd);
+  \draw[crossing] (lb)--(rb) (lc)--(rc);
+  \foreach \pt/\word in {la/a,lb/b,lc/c,ld/d,ra/a,rb/b,rc/c,rd/d}
+    \node[lbl,above=1.1pt] at (\pt) {$\word$};
+  \foreach \pt in {la,lb,lc,ld,ra,rb,rc,rd}
+    \fill (\pt) circle[radius=1.22pt];
+\end{tikzpicture}

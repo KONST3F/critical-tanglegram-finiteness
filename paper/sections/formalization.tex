@@ -1,0 +1,46 @@
+\section{Formal verification}
+\label{sec:lean}
+
+The accompanying Lean~4 project represents a full binary tree by the
+constructors \texttt{leaf} and \texttt{fork}. The tanglegram type requires
+distinct labels on each side and equality of the two label sets. Its
+layouts are pairs of lists obtained by independent choices at the forks.
+The crossing number is the minimum over this finite set. The definition
+\texttt{PlaneTree.prune} deletes leaves, suppresses one-child forks, and
+returns an empty result if no leaf survives. The verification proves
+that a nonempty restriction has the filtered layouts and crossing counts
+of Lemma~\ref{lem:pruned-orders}.
+
+In the paper the parent edges and lifting squares describe a triangular
+generating family for the parity checks. The Lean proof constructs
+orientations by well-founded recursion on the parent rank, and then
+uses the edge rank to prove completeness of the family of short
+checks. The passage to a finite family of affine equations cancels
+repeated coordinates in a check. The affine proof uses finite
+dimensional linear algebra over \(\mathbb Z/2\mathbb Z\), with an
+injective comparison to bound the number of directions gained after
+adding an equation.
+
+The Lean statements on restriction size, mask lifting, and finite
+obstructions use the concrete tree and crossing-number definitions.
+In particular, the finite family can be made of normalized ordered
+representatives, with a simultaneous injective renaming of the two
+sets of labels. Containment allows child swaps, and the crossing
+number is invariant under that identification. The \texttt{Finset}
+conclusion proves both directions of the forbidden characterization.
+The verification also proves additivity under joining disjoint blocks,
+the lower bound \(4r\), and the exact first threshold. For the other
+three thresholds it checks the general extension argument and the
+reduction to exact one- and two-leaf tests. At threshold two it also
+proves the eight-leaf bound for tanglegrams containing the balanced
+nonplanar quartet shown in Figure~\ref{fig:quartet}. The full results
+at thresholds two through four use separate finite computations.
+For the abstract affine example Lean verifies the cost
+recursion, the size count, and local steps for projection and deletion.
+The graph induction that assembles those steps appears in the paper.
+
+The verification uses the standard Lean axioms for propositional
+extensionality, classical choice, and quotients. The polynomial
+running-time assertions follow from the explicit algorithms in the
+text and are separate from the formal existence statements. The
+accompanying concordance gives exact declaration names.

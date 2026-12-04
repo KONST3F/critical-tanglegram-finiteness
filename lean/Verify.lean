@@ -1,0 +1,49 @@
+import Critical
+
+#check Critical.RCritical
+#check Critical.rCritical_iff_pruned
+#check Critical.exact_layout_iff_four_labels
+#check Critical.exists_small_restriction_crossing_threshold
+#check Critical.rCritical_card_le
+#check Critical.exists_tree_affine_restriction
+#check Critical.exists_induced_crossing_kernel
+#check Critical.rCritical_card_le_three_pow
+#check Critical.finite_cover_rCritical
+#check Critical.finite_rCritical_types
+#check Critical.exists_finset_forbidden_types
+#check Critical.exists_rCritical_four_mul
+#check Critical.exact_first_critical_maximum
+#check Critical.crossingNumber_le_iff_some_core_mask_passes
+
+#print axioms Critical.treeLocality
+#print axioms Critical.crossingNumberOn_eq_of_prune
+#print axioms Critical.rCritical_iff_pruned
+#print axioms Critical.exact_layout_iff_four_labels
+#print axioms Critical.exists_small_restriction_crossing_threshold
+#print axioms Critical.rCritical_card_le
+#print axioms Critical.AffineChecks.exists_affine_kernel
+#print axioms Critical.exists_tree_affine_restriction
+#print axioms Critical.exists_induced_crossing_kernel
+#print axioms Critical.rCritical_card_le_three_pow
+#print axioms Critical.finite_cover_rCritical
+#print axioms Critical.finite_rCritical_types
+#print axioms Critical.crossingNumber_eq_of_jointlyIsomorphic
+#print axioms Critical.crossingNumber_le_iff_avoids_forbiddenTypes
+#print axioms Critical.exists_finset_forbidden_types
+#print axioms Critical.join_crossingNumberOn
+#print axioms Critical.exists_rCritical_four_mul
+#print axioms Critical.exact_first_critical_maximum
+#print axioms Critical.prune_bind_of_subset
+#print axioms Critical.hasFourLeafExtension_zero
+#print axioms Critical.rCritical_card_le_four_mul_of_extensions
+#print axioms Critical.full_restrictedLayout_iff_small_extensions
+#print axioms Critical.crossingNumber_le_iff_some_core_mask_passes
+#print axioms Critical.critical_new_labels_card_le
+#print axioms Critical.twoCritical_size_bound_of_two_core_masks
+#print axioms Critical.twoCritical_size_bound_of_balanced_core
+#print axioms Critical.AbstractSharpness.exists_minimum_weight
+#print axioms Critical.AbstractSharpness.counts
+#print axioms Critical.AbstractSharpness.signed_potential_restriction
+#print axioms Critical.AbstractSharpness.attach_path_eliminate
+#print axioms Critical.AbstractSharpness.initial_cycle_eliminate
+#print axioms Critical.AbstractSharpness.exists_mask_with_face_omitted

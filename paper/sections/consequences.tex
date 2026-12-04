@@ -1,0 +1,77 @@
+\section{Critical tanglegrams}
+\label{sec:critical}
+
+\begin{proof}[Proof of Corollary~\ref{cor:obstructions}]
+If \(T\) is \(r\)-crossing-critical, the subset from
+Theorem~\ref{thm:kernel} satisfies \(\crt(T[W])\ge r\), so criticality
+forces \(W=L(T)\). Thus \(|L(T)|\le 4\cdot 3^{r-1}\).
+For any bound on the number of leaves there are finitely many rooted
+binary tree shapes and finitely many bijections between their leaf sets.
+Hence the number of critical types is finite.
+
+If \(\crt(T)\ge r\), choose an inclusion-minimal nonempty set
+\(W\subseteq L(T)\) for which \(\crt(T[W])\ge r\); the whole leaf set is
+one eligible choice. Restriction in two stages agrees with direct
+restriction, so \(T[W]\) is \(r\)-crossing-critical. In the converse
+direction, any induced subtanglegram with crossing number at least
+\(r\) implies \(\crt(T)\ge r\) by Lemma~\ref{lem:pruned-orders}.
+The finite list can be computed by enumerating the pairs of trees and
+matchings through the size bound and testing each crossing number and
+each proper restriction by finite enumeration.
+\end{proof}
+
+\subsection{Independent quartet blocks}
+\label{sec:lower-bound}
+
+Write \(M(r)\) for the largest size of an \(r\)-crossing-critical
+tanglegram. The following construction gives a linear lower bound at
+every threshold.
+
+\begin{proposition}
+\label{prop:lower-bound}
+For every positive integer \(r\), there is an \(r\)-crossing-critical
+binary tanglegram on \(4r\) leaves.
+\end{proposition}
+\begin{proof}
+On four labels take
+\[
+           ((a,b),(c,d)) \qquad\text{and}\qquad ((a,c),(b,d)).
+\]
+A common order would have to contain all four distinct adjacent pairs,
+namely \(\{a,b\}\), \(\{c,d\}\), \(\{a,c\}\), and \(\{b,d\}\).
+An order on four labels has just
+three adjacent pairs, so a common order is impossible. The orders
+\(abcd\) and \(acbd\) give one crossing, shown in
+Figure~\ref{fig:quartet}. After any one leaf is removed, an order on the
+three remaining labels need only make the cherry of each tree adjacent.
+If the cherries differ, their shared label can sit between the other
+two. If they agree, choose any order with that cherry adjacent. The
+restricted crossing number is zero in both cases.
+
+Take the same binary tree with \(r\) leaves on both sides. At each leaf
+graft a copy of the four-label tanglegram, with a disjoint label set for
+each copy. Every layout restricts to a layout in each block, so the
+internal crossings give a lower bound of \(r\). An identical order of
+the blocks on both sides avoids crossings between the blocks, and using
+a one-crossing layout inside each block attains \(r\). Deleting one
+leaf makes the affected block planar, so the same arrangement gives
+at most \(r-1\) crossings. Every proper nonempty restriction factors
+through a single deletion and can only reduce the minimum further.
+\end{proof}
+
+\begin{figure}[tb]
+  \centering
+  \input{figures/quartet}
+  \caption{Two binary trees on four matched labels. In the displayed
+  optimal layout the only crossing is between the thick segments
+  for \(b\) and \(c\). Copies of this quartet can be placed in disjoint
+  blocks to give the lower bound \(M(r)\ge4r\).}
+  \label{fig:quartet}
+\end{figure}
+
+Combining Proposition~\ref{prop:lower-bound} with
+Theorem~\ref{thm:kernel} gives
+\[
+                  4r\le M(r)\le 4\cdot 3^{r-1}.
+\]
+The conjecture that \(M(r)=4r\) for every \(r\ge5\) remains open.

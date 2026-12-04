@@ -1,0 +1,392 @@
+\section{The first four crossing thresholds}\label{sec:small-proofs}
+
+For a nonnegative integer \(q\), let \(E(q)\) denote the following
+statement. If \(H=T[W]\) has crossing number \(q<\crt(T)\),
+then there is a set \(J\subseteq L(T)\setminus W\) with \(|J|\leq 4\)
+and \(\crt(T[W\cup J])>q\).
+
+\begin{theorem}[Computer-assisted small thresholds]\label{thm:small-values}
+The extension property \(E(q)\) holds for \(q=0,1,2,3\).
+In particular, \(M(1)=4\), \(M(2)=8\), \(M(3)=12\), and \(M(4)=16\).
+\end{theorem}
+
+If \(T\) is nonplanar, start with a nonplanar quartet, which exists
+by Corollary~\ref{cor:four-leaf-locality} applied to the zero mask.
+Then apply the extension property at the current crossing number
+until the target is reached. For any threshold \(r\leq 4\), at most
+\(r-1\) applications are needed and the resulting restriction uses at
+most \(4r\) leaves. The same zero-mask argument proves \(E(0)\), since
+adding all labels of a nonplanar quartet to any planar \(W\) raises
+the crossing number.
+
+Proposition~\ref{prop:lower-bound} supplies the matching lower bounds.
+For comparison, Table~\ref{tab:threshold-values} gives the values obtained
+by substituting these thresholds in the general bound.
+
+\begin{table}[tb]
+  \centering
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{r r r l}
+    \hline
+    \(r\) & \(4\cdot3^{r-1}\) & \(M(r)\) & Verification of the exact value\\
+    \hline
+    1 & 4   & 4  & General bound and quartet witness\\
+    2 & 12  & 8  & Finite checks and extension argument\\
+    3 & 36  & 12 & Finite checks and extension argument\\
+    4 & 108 & 16 & Finite checks and extension argument\\
+    \hline
+  \end{tabular}
+  \caption{The general upper bound and the exact maximum at the first
+  four thresholds.}
+  \label{tab:threshold-values}
+\end{table}
+
+\subsection{Reduction to constraints on pairs of added leaves}
+
+Suppose \(H=T[W]\) has crossing number \(q\) and \(D\) is an
+inclusion-minimal set outside \(W\) for which
+\(\crt(T[W\cup D])>q\). Let \(\Omega\) be the set of crossing masks of
+weight \(q\) on \(H\), identified here with their supports. For
+\(J\subseteq D\), define \(F(J)\subseteq\Omega\) by requiring a mask
+to extend with zeros on every pair outside \(\binom W2\) in
+\(T[W\cup J]\). A layout of weight \(q\) on this restriction has all
+its crossings in \(W\), since its restriction to \(H\) already needs
+\(q\). It follows that \(F(D)=\varnothing\) and that \(F(J)\ne\varnothing\)
+for every proper subset \(J\subsetneq D\).
+
+\begin{lemma}\label{lem:pair-reduction}
+If every quartet in \(W\cup D\) meeting \(W\) in at most one label is
+planar, then for every \(J\subseteq D\),
+\[
+ F(J)=\bigcap_{x\in J}F(\{x\})\ \cap\
+      \bigcap_{\{x,y\}\in\binom J2}F(\{x,y\}),
+\]
+with empty intersections interpreted inside \(\Omega\).
+The planarity premise holds whenever \(|D|>4\).
+\end{lemma}
+
+\begin{proof}
+Membership in \(F(J)\) implies membership in every term by restricting
+the witnessing layout. In the other direction, a failed zero extension
+has a failing restriction on at most four labels by
+Corollary~\ref{cor:four-leaf-locality}. We can enlarge that set to
+four labels if \(W\cup J\) has at least four. A restriction wholly in
+\(W\) succeeds. One with at least two labels of \(W\) uses at most two
+added labels, so it succeeds by one of the conditions on the right.
+Finally, candidates demand a zero mask on any set with at most one
+label of \(W\). Such a set succeeds by the premise or by planarity of
+every tanglegram on at most three leaves.
+
+If a nonplanar quartet has at most one label in \(W\), a layout on the
+union of \(W\) and that quartet needs at least \(q\) crossing pairs in
+\(W\) and at least one crossing pair outside \(\binom W2\). This would
+raise the crossing number using at most four labels of \(D\).
+When \(|D|>4\) this contradicts its minimality.
+\end{proof}
+
+For a fixed \(H\), define the type of an added leaf \(x\) to be the
+pair of insertion positions in the two restrictions to \(W\cup\{x\}\).
+In each tree one inserts above an existing vertex by adjoining a new
+parent with two children, the vertex and \(x\). The root is an eligible
+position. If \(|W|=m\), this gives \(2m-1\) choices on one side. Deleting
+the newly inserted leaf recovers the earlier tree and its insertion
+position. Applying the same operation a second time therefore
+enumerates all labelled two-leaf extensions. In particular, two leaves
+of one type may have several different joint positions. Write \(A_s\)
+for the singleton mask of type \(s\) and \(B\) for the mask of a specific
+two-leaf extension. If its two types are \(s,t\), then
+\(B\subseteq A_s\cap A_t\). Write \(J_{st}\) for the union of all such
+\(B\)'s for these two types.
+
+\begin{lemma}\label{lem:minimal-mask-cover}
+In the setting of Lemma~\ref{lem:pair-reduction}, choose an
+inclusion-minimal set of singleton and pair tests with empty intersection
+of their masks. Every added label belongs to some chosen test. The masks
+of the chosen tests are distinct. Each has a candidate excluded by it
+and by no other chosen test. If a pair test has mask \(A_s\cap A_t\),
+one may discard it from the available tests while keeping the singleton
+tests.
+\end{lemma}
+
+\begin{proof}
+If an added label is unused by the tests, deleting it preserves all
+those tests, contrary to minimality of \(D\). Minimality of the set of
+tests gives a candidate after omitting any one test. This candidate
+fails the omitted test and proves both the distinctness and the
+claimed exclusion property. The last statement follows because keeping
+the two singleton masks has the same effect as keeping both and their
+intersection.
+\end{proof}
+
+These observations give a finite necessary test with no prior bound
+on \(|D|\). Enumerate the different values of the singleton and pair
+masks, and for each value retain all types or pairs of types that can
+give that value. Enumerate the inclusion-minimal families with empty
+intersection. At each step with a surviving candidate, some future
+test must exclude that candidate, so it suffices to branch on such
+tests. If an earlier test is already redundant, it remains redundant
+after adding tests. This justifies pruning such branches. In each
+minimal family, choose a way to realize every mask by one or two types.
+Assign each endpoint either to a previously placed leaf of its type
+or to a new leaf. The two leaves of an individual pair test must be
+distinct. The number of leaves covered cannot exceed the sum of the
+maximum arities of the selected masks.
+
+After any placed leaf is deleted, all remaining placed tests, the
+remaining leaves' singleton masks, and their pairwise unions \(J_{st}\)
+must have a common candidate. This is necessary at every intermediate
+placement. A genuine deletion layout extends each surviving placed
+test and belongs to every pertinent \(J_{st}\). A surviving branch is
+only a list of types. Its specified pair positions may fail to coexist
+in one tanglegram. To decide an unresolved list, enumerate actual
+insertion sequences on the two trees with those types, then test the
+extensions and their deletions using their exact masks.
+
+\subsection{The lower thresholds and equality at twelve leaves}
+
+When \(q>0\), it suffices in \(E(q)\) to handle a \(q\)-crossing-critical
+old restriction of crossing number exactly \(q\). Indeed, choose an
+inclusion-minimal subset \(W_0\subseteq W\) with
+\(\crt(T[W_0])\geq q\). Monotonicity gives equality and \(T[W_0]\) is
+\(q\)-crossing-critical. If a set of at most four leaves raises the
+crossing number above \(q\) over \(W_0\), discard from that set the
+leaves already in \(W\) and use monotonicity again.
+
+The finite checks in Section~\ref{subsec:small-exhaustion} give the
+following results.
+\begin{itemize}
+ \item For a nonplanar quartet as old restriction, no list of more
+       than four added leaves survives the necessary test.
+ \item For a \(2\)-crossing-critical old restriction of crossing
+       number two on five through eight leaves, the necessary test
+       leaves five lists of more than four added leaves, each on five
+       leaves. Exhausting the actual extensions eliminates all five
+       lists (225 pairs of extended trees).
+\end{itemize}
+The first result proves \(E(1)\), since the critical obstructions to
+planarity are quartets. The associated size bound \(M(2)\leq 8\)
+makes the second range of old restrictions exhaustive. Tanglegrams
+on at most four leaves have crossing number at most one, as can also
+be checked by the quartet table. The second result proves \(E(2)\)
+and gives \(M(3)\leq 12\).
+
+We also use the following equality case, for which the computation is
+specified in Section~\ref{subsec:small-exhaustion}.
+\begin{lemma}\label{lem:twelve-blocks}
+Every \(3\)-crossing-critical tanglegram on twelve leaves has a
+partition into three nonplanar quartets.
+\end{lemma}
+
+For the reduction behind this certificate, fix any \(2\)-crossing-critical
+restriction on \(W\). It has at most eight leaves and is a proper
+restriction, so it has crossing number exactly two. Take \(D\) to be all
+remaining leaves. Criticality makes \(D\) an inclusion-minimal
+crossing-number increase. If \(5\leq |W|\leq 7\), the pair reduction
+applies and the necessary test rules out an extension of size twelve.
+If \(|W|=8\) and \(D\) is a nonplanar quartet, the old restriction
+already has a partition into two nonplanar quartets, verified in the
+eight-leaf enumeration. Together with \(D\) these give the claim.
+If \(D\) is planar, a nonplanar quartet with at most one old label
+would have at most three new labels and would raise the crossing
+number on a proper restriction. Thus the pair reduction applies
+again. The four added leaves are reconstructed as actual extensions
+of the surviving type lists. On those extensions the test either
+finds a partition or excludes \(3\)-crossing-criticality. In
+particular, two nonplanar quartets meeting in just one leaf would
+force two crossings on at most seven labels, already ruled out by
+the case \(|W|\leq 7\). The remaining candidates can be decided by
+testing all single deletions for a mask of weight at most two.
+
+\subsection{Extending a twelve-leaf old restriction}\label{subsec:twelve-extensions}
+
+Suppose an old restriction \(H\) of crossing number three is
+\(3\)-crossing-critical and has a partition into three nonplanar
+quartets, called blocks in this subsection. A \emph{state} of a block
+is a crossing pair within it. Any layout of \(H\) with three
+crossings, and any layout of a larger restriction of the same
+weight, uses one state at each block and zero on all other pairs.
+Every union of two blocks is \(2\)-crossing-critical. It needs one
+crossing per block, and deleting a leaf in it leaves at most one
+crossing there. For the latter claim, restrict a layout after the
+same deletion from \(H\). That layout has at most two crossings,
+and one is needed in the third block. Thus the two-block relation
+of admissible states is covered by the eight-leaf enumeration.
+
+We use three finite facts, verified as described in
+Section~\ref{subsec:small-exhaustion}.
+\begin{enumerate}
+ \item A two-block relation is either the product of its projections
+       or a relation of the form
+       \[
+         [s_A=a]\ \mathbin{\oplus}\ [s_B=b]=\varepsilon
+       \]
+       on its projections, for states \(a,b\) and
+       \(\varepsilon\in\{0,1\}\). In the second case orient the link
+       from \(A\) to \(B\). The projection at \(A\) is
+       \(\{a,j,h\}\) for two other states \(j,h\). In every extension
+       of these two blocks by one or two leaves, if the full weight-two
+       layouts include states \(a\) and \(j\) at \(A\), they also
+       include state \(h\) there. The projection at \(B\) has size
+       two or four. If it has size four, the state \(b\) is the
+       special pair of the quartet described in item 3.
+ \item Consider two links incident to the same block \(A\) in a
+       \(3\)-crossing-critical tanglegram partitioned into three
+       blocks. If both indicator bits at \(A\) are nonconstant on
+       its weight-three layouts, the links select different states
+       \(a_1,a_2\) at \(A\), and its projection is
+       \(\{a_1,a_2,h\}\). In every extension of the three blocks by
+       one or two leaves, if there are weight-three layouts with
+       each of \(a_1,a_2\) at \(A\), there is one with \(h\) there.
+ \item Consider a nonplanar quartet \(A\) and a finite set \(D_0\)
+       of added leaves. Give each \(x\in D_0\) a state \(s_x\).
+       Suppose every state that occurs is forbidden by a quartet
+       that uses at least two labels of \(A\), at least one label of
+       \(D_0\), and at most one auxiliary label outside \(A\cup D_0\).
+       Here a state is forbidden if its singleton crossing mask
+       fails to restrict to a realizable mask on the quartet.
+       For each \(x\), suppose the mask with just \(s_x\)
+       is realizable on \(A\cup(D_0\setminus\{x\})\) and remains
+       realizable upon adding any one of the auxiliary labels.
+       Then \(|D_0|\leq 4\). The nonplanar quartet type with four
+       possible states has representative
+       \((0,(1,(2,3)))\) and \((((0,2),1),3)\). Its special pair
+       \(\{0,3\}\) joins the singleton branches at the two roots.
+       If the mask with just the special pair is realizable on
+       \(A\cup D_0\), also with any one auxiliary label, then
+       \(|D_0|\leq 2\).
+\end{enumerate}
+
+\begin{lemma}\label{lem:three-block-extension}
+The property \(E(3)\) holds for any old restriction as in this
+subsection.
+\end{lemma}
+
+\begin{proof}
+If the crossing number rises, take a minimal set \(D\) of added
+leaves that raises it. Suppose \(|D|\geq 5\). For each \(x\in D\), choose
+a weight-three layout after deleting \(x\) from \(W\cup D\). Call its
+restriction to \(W\) the vote of \(x\). A state at a block is
+\emph{admissible} if it passes every quartet test that uses a leaf of
+\(D\) and sees a pair within the block, with zero elsewhere on the
+quartet. Such a test sees pairs from at most one block. It uses at
+most two leaves of \(D\) when it sees a pair within a block. Thus
+any state with at least three votes is admissible. A quartet test
+that uses a leaf of \(D\) and sees no pair within any block passes
+on the zero mask, since restricting a vote whose deletion is outside
+the quartet supplies that mask.
+
+In every link that is nonconstant on the votes, take the majority
+value of the indicator at each end. Use the same weight \(3/2\) for
+one arbitrarily chosen vote and weight \(1\) for every other vote.
+There is a strict majority in each binary comparison and the
+majorities at the two ends still satisfy their parity equation.
+Every majority value is supported by at least three different
+votes. We choose at each block an admissible state that occurs
+among the votes and realizes the majority values of all of its
+nonconstant links.
+
+If there is no nonconstant link at the block, item 3 shows that
+some state occurring in the votes must be admissible. Indeed, if
+all such states are forbidden, take a forbidding quartet for each.
+Any auxiliary leaf is an old leaf of another block. The required
+singleton-crossing layouts after deletions follow by restricting
+the full deletion layouts to the block, the remaining added leaves,
+and at most one auxiliary leaf. Item 3 would give \(|D|\leq 4\).
+
+If two nonconstant links meet, item 2 applies because the bits
+are nonconstant even on the subset of weight-three layouts supplied
+by the votes. Whenever one of \(a_1,a_2\) wins a majority, it occurs
+at least three times and supplies the required state. At most one
+can win, since their events are disjoint. Otherwise \(h\) must
+occur among the votes. If \(h\) is forbidden, retain all three
+blocks and add only the one or two added leaves in a quartet
+forbidding it. The deletion layouts whose deleted leaves are outside
+that quartet give weight-three layouts on this restriction, none
+with state \(h\). If both \(a_1,a_2\) occur, the extension rule
+in item 2 would also give \(h\). Thus all these votes choose the
+same state from \(\{a_1,a_2\}\), making it a strict majority, a
+contradiction. Here and below, omitting at most two votes loses
+weight at most \(5/2\), while at least three votes remain.
+
+If there is one nonconstant outgoing link, use \(a\) when it wins.
+If it loses, we need an admissible state from \(\{j,h\}\) that occurs.
+If only one of these states occurs, it has at least three votes.
+Otherwise, suppose both are forbidden. Retain the two linked
+blocks and add the leaves outside them in a quartet forbidding
+\(h\). There are at most two such leaves and at least one is in
+\(D\). At most one can be an old leaf from the third block, so
+restricting the deletion layouts gives weight-two layouts. The
+votes outside the forbidding quartet cannot include \(h\). If
+they include both \(a,j\), item 1 gives \(h\) on this restriction.
+Hence these votes all select \(a\) or all select \(j\). The first
+choice makes \(a\) win, and the second makes \(j\) admissible.
+
+For one nonconstant incoming link with two possible states, choose
+the state of the majority. For four possible states, likewise take
+\(b\) when it wins. Otherwise let \(D_0\) consist of the votes
+with state different from \(b\), so \(|D_0|\geq 3\). Suppose
+all the states of these votes are forbidden. The first bound in
+item 3, applied as in the case of no nonconstant link, implies
+that \(b\) is admissible, since it occurs and \(|D|\geq5\).
+Apply the stronger bound to \(D_0\), using a forbidding quartet
+for each state that occurs in \(D_0\). Such a quartet contains all
+deleted leaves of votes for that state in \(D_0\), since otherwise
+the corresponding deletion layout would realize the forbidden
+state. Besides the block and the leaves of \(D_0\), the quartet
+uses at most one auxiliary leaf. This leaf may belong to
+\(D\setminus D_0\). The deletion layouts give the prescribed
+layouts after deletions from \(D_0\) and with each auxiliary leaf
+separately.
+
+To check the extra requirement for \(b\), consider the block
+with \(D_0\) and any one auxiliary leaf. An old quartet in
+this set passes by restricting a vote with state \(b\).
+A quartet that uses an original new leaf and sees a pair within
+the block passes by admissibility of \(b\). On a quartet seeing
+no pair within the block, the required mask is zero. It is
+realized by a deletion layout avoiding deletion of any
+of its labels, since every other block contributes at most one
+label to the set under consideration and \(D\) has at least
+five leaves. Corollary~\ref{cor:four-leaf-locality} gives the
+required layout with just \(b\). Item 3 now gives \(|D_0|\leq2\),
+a contradiction.
+
+The chosen states satisfy all old quartet tests. Tests within
+two blocks pass by the corresponding two-block relation: the
+states belong to its projections, constant links keep their
+bits, and the assigned majority bits satisfy nonconstant links.
+An old quartet meeting all three blocks sees at most one state,
+so use a vote in which that state occurs, or any vote if the
+test sees no intrablock pair. Every quartet with an added leaf
+passes by admissibility or the zero-mask case. The four-leaf
+criterion gives a layout with three crossings on \(W\cup D\),
+contrary to the choice of \(D\).
+\end{proof}
+
+\subsection{The fourth threshold}
+
+It remains to consider \(3\)-crossing-critical old restrictions \(H\)
+of crossing number three on at most eleven leaves. The computation
+can restrict the search to \(H\) with the following property, where
+\(m=|L(H)|\):
+\[
+ \crt(H[S])\leq 1\qquad (\,\varnothing\ne S\subseteq L(H),\
+                              |S|\leq m-5\,).
+\]
+In fact, a proper restriction has crossing number at most two.
+If such an \(S\) has crossing number two, then \(E(2)\) applied
+inside \(H\) raises it using at most four more leaves. This
+would give a proper restriction of \(H\) with crossing number
+at least three, a contradiction.
+
+The enumeration in Section~\ref{subsec:fourth-exhaustion} uses
+this cut and tests the retained old restrictions by the same
+pair reduction. It leaves 6,550 lists of types for the added
+leaves, all with exactly five entries. The exact extensions of
+these lists give 279,630 pairs of trees, none with an empty
+full zero-extension mask and a nonempty mask after every new
+leaf deletion. Thus no minimal increase by more than four leaves
+can arise over these old restrictions. Lemma~\ref{lem:twelve-blocks}
+and Lemma~\ref{lem:three-block-extension} handle the twelve-leaf
+case. This proves \(E(3)\) and completes the proof of
+Theorem~\ref{thm:small-values}.

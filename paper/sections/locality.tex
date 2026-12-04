@@ -1,0 +1,171 @@
+\section{Local consistency of crossing masks}\label{sec:locality}
+
+Fix a reference order of the children at every internal vertex of both trees
+of \(T\). The resulting leaf orders determine a reference crossing mask
+\(b\in\mathbb F_2^{E(T)}\). For \(e\in E(T)\), let \(u_e\) and \(v_e\) be
+the lowest common ancestors of its two leaves in the left and right tree,
+respectively. Let \(\phi(w)\in\mathbb F_2\) record whether the children are
+swapped at the internal vertex \(w\). The crossing bit of \(e\) in the
+resulting layout is
+\begin{equation}\label{eq:lca-mask}
+ z_e=b_e+\phi(u_e)+\phi(v_e).
+\end{equation}
+Indeed, on each side the leaves of the pair lie in opposite children of
+their lowest common ancestor, so a swap there reverses their order. A swap
+at a strict ancestor moves the two leaves together, and a swap at any other
+vertex leaves their relative order unchanged. Every choice of the bits
+\(\phi\) gives a layout.
+
+The corresponding signed graph construction is the one used by
+B\"ocker et al.~\cite[Section~3]{BoeckerEtAl}. Let \(G\) be the bipartite
+multigraph with the internal vertices of the two trees as its two vertex
+classes and one edge \(u_ev_e\), labelled \(e\), for each \(e\in E(T)\).
+The label specifies the edge even when several edges have the same endpoints.
+Here the edge equation is \(\phi(u_e)+\phi(v_e)=z_e+b_e\). Every cycle of
+\(G\) gives the affine check
+\begin{equation}\label{eq:cycle-check}
+ \sum_{e\in C} z_e=\sum_{e\in C} b_e \qquad\text{over }\mathbb F_2,
+\end{equation}
+where \(C\) is its set of edge labels. A pair of parallel edges is a cycle of
+length two. Summing the edge equations around a cycle cancels the vertex
+bits, which proves necessity. Conversely, choose a spanning forest of \(G\)
+and assign a bit at one vertex of each component. Propagate the bits along
+the forest edges using~\eqref{eq:lca-mask}. For an edge outside the forest,
+the edge and the forest path between its endpoints form a cycle, and
+\eqref{eq:cycle-check} on that cycle proves the remaining edge equation.
+Consequently, a mask is realizable if and only if it passes the checks from
+a basis of the cycle space over \(\mathbb F_2\). The same propagation
+recovers a layout from any such mask.
+
+For \(F\subseteq E(T)\), write
+\(\operatorname{lab}(F)=\bigcup_{e\in F}e\) for the set of leaf labels
+appearing in \(F\).
+
+\begin{lemma}\label{lem:local-checks}\label{thm:local-masks}
+There is a family \(\mathcal F\) of affine checks of the
+form~\eqref{eq:cycle-check} with \(|C|\leq 4\) and
+\(|\operatorname{lab}(C)|\leq 4\) for every \(C\in\mathcal F\).
+The family can be constructed in polynomial time.
+A mask on \(E(T)\) is realizable if and only if it satisfies all these
+checks. Moreover, whenever \(\operatorname{lab}(C)\subseteq W\), the
+check for \(C\) holds for every layout of \(T[W]\).
+\end{lemma}
+
+\begin{proof}
+For an internal vertex \(w\), let \(C(w)\) be its clade, the set of leaf
+labels below it. Define an arrow from \(w\) to \(h(w)\), the lowest common
+ancestor of all of \(C(w)\) in the opposite tree. Both children of \(w\)
+meet \(C(w)\), as do both children of \(h(w)\). Two bipartitions of a
+set into nonempty parts have a pair separated by both. To see this, choose
+a pair separated by the first partition. If both elements are in the same
+part of the second, take a third element in the other part of the second.
+At least one member of the chosen pair lies in a different part of the
+first partition from this third element. Thus \(G\) has an edge between
+\(w\) and \(h(w)\).
+
+Along an arrow the clade can only increase by inclusion. If
+\(C(w)=C(h(w))\), the reverse arrow is also present, because the lowest
+common ancestor of the leaves of \(C(w)\) in \(w\)'s own tree is \(w\).
+Any directed cycle must have equal clades along all of its arrows and
+hence must be a mutual pair. Delete the left vertex's outgoing arrow in
+each mutual pair. The remaining arrows have outdegree at most one and
+contain no directed cycle. Their undirected edges form a forest \(P\) in
+the simple graph underlying \(G\). Indeed, an undirected cycle of these
+edges would have as many edges as vertices, so every vertex of that cycle
+would have an outgoing arrow along it. This would give a directed cycle.
+An adjacency with comparable endpoint clades always belongs to \(P\).
+If \(C(u)\subseteq C(v)\) and an edge \(uv\) is labelled \(\{a_1,a_2\}\),
+then \(v\)'s two children separate \(a_1,a_2\in C(u)\), so
+\(h(u)=v\). In the equality case the surviving arrow still gives the same
+undirected edge. If \(C(v)\subseteq C(u)\), the argument applies with
+\(v\) as the smaller endpoint. All adjacencies in \(P\) have comparable
+endpoint clades by their construction.
+
+Consider an edge outside these adjacencies, with left endpoint \(u\),
+right endpoint \(v\), and label \(\{a_1,a_2\}\). Put \(X=C(u)\), \(Y=C(v)\),
+\(x=h(v)\), and \(y=h(u)\). The clades \(X,Y\) are incomparable. The right
+vertices \(v,y\) are both ancestors of \(a_1\), and \(y\) has a leaf of
+\(X\setminus Y\) below it. Thus \(y\) is a strict ancestor of \(v\).
+The left vertices \(u,x\) are also both ancestors of \(a_1\), and \(x\) has
+a leaf of \(Y\setminus X\) below it. Thus \(x\) is a strict ancestor of \(u\).
+Choose \(c\in X\) in the child of \(y\) that does not contain \(v\) and
+\(d\in Y\) in the child of \(x\) that does not contain \(u\). These choices
+exist since \(y\) is the lowest common ancestor of \(X\) in the right tree
+and \(x\) is the lowest common ancestor of \(Y\) in the left tree.
+In particular \(c\notin Y\), \(d\notin X\), and
+\(a_1,a_2,c,d\) are distinct.
+
+The following pairs complete a cycle on \(u,v,x,y\), as shown in
+Figure~\ref{fig:lifting-square}.
+\begin{itemize}
+ \item For \(uy\), take \(\{p,c\}\) with \(p\in\{a_1,a_2\}\) in the child of
+       \(u\) opposite \(c\). On the right, \(p\) lies below \(v\) and
+       \(c\) lies in the other child of \(y\).
+ \item For \(xv\), take \(\{q,d\}\) with \(q\in\{a_1,a_2\}\) in the child of
+       \(v\) opposite \(d\). On the left, \(q\) lies below \(u\) and
+       \(d\) lies in the other child of \(x\).
+ \item For \(xy\), take \(\{c,d\}\). On the left, \(c\) is below \(u\)
+       while \(d\) is in the other child of \(x\).
+       On the right, \(d\) is below \(v\) while \(c\) is in the other
+       child of \(y\).
+\end{itemize}
+The choices \(p\) and \(q\) may coincide. The four graph adjacencies are
+distinct, since \(u\ne x\) and \(v\ne y\) on their respective sides.
+The square uses only the four leaf labels \(a_1,a_2,c,d\). Its two side
+edges \(uy,xv\) are on adjacencies of \(P\), and the edge \(xy\) has
+strictly smaller sum of endpoint depths than \(uv\).
+
+\input{figures/square}
+
+Choose one edge of \(G\) for each adjacency. Order the edges in groups,
+one group per adjacency, with its representative first. Put all groups
+from \(P\) first. Order the remaining groups by increasing sum of
+endpoint depths, with ties broken arbitrarily. Every nonrepresentative
+edge is the last edge of its length-two cycle with the representative.
+Every representative of an adjacency outside \(P\) is the last edge of
+the square just constructed. In the latter case the other edges precede
+it regardless of which parallel copies occur in the square, because their
+entire groups come earlier in the order. Include these length-two cycles
+and squares in \(\mathcal F\).
+
+To see that they generate the cycle space, regard it as the space of
+edge sets with even degree at every vertex, with symmetric difference as
+addition. From any such set with an edge other than a representative
+from \(P\), choose the last such edge and add its check cycle. This
+eliminates the chosen edge and can only introduce edges earlier in the
+order. Repeating leaves an even-degree edge set in the forest of chosen
+representatives from \(P\). This set is empty, since any nonempty forest
+of edges has a vertex of degree one. The two labels of a length-two
+cycle are two leaf pairs, whose union has size at most four. The square
+has the asserted support by construction. The choices and ordering above
+can all be made in polynomial time by listing the leaf pairs with their
+lowest common ancestors, forming the clades, and scanning those clades
+for the square witnesses.
+
+Finally, suppose \(W\) contains \(\operatorname{lab}(C)\). Every lowest
+common ancestor used by an edge of \(C\) still has selected leaves in
+both its children. It survives the restriction as a branching vertex
+and remains the lowest common ancestor of that pair. Distinct such
+vertices stay distinct, since suppressing unary vertices only shortens
+paths between surviving vertices. The choice of reference orders on
+\(T[W]\) induced by the original reference orders therefore gives the
+same reference bit \(b_e\) on every edge of \(C\). In particular the
+endpoints of these edges still give the same cycle, and summing the edge
+equations in the restricted trees proves the same check. This proves the
+claim for every layout on \(T[W]\).
+\end{proof}
+
+\begin{corollary}[Four-leaf locality]\label{cor:four-leaf-locality}
+A mask \(z\) on \(E(T)\) is realizable if and only if, for every
+nonempty \(W\subseteq L(T)\) with \(|W|\leq 4\), the restricted mask
+\(z|_{\binom{W}{2}}\) is realizable on \(T[W]\).
+\end{corollary}
+
+\begin{proof}
+Restricting a layout preserves the relative orders of the surviving
+leaves, so the forward implication holds. For the reverse implication,
+apply the hypothesis to the leaf labels of each check in
+Lemma~\ref{lem:local-checks}. Each of those restrictions certifies its
+check, so \(z\) passes the entire family. The realizations on the subsets
+may be chosen independently.
+\end{proof}
